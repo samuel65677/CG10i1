@@ -1,0 +1,13 @@
+# Compilación de Rust
+/target/
+*.pdb
+
+# Credenciales y claves privadas (NO subir al repositorio)
+/data/gamejolt.txt
+*.jks
+*.keystore
+
+# Datos locales del jugador y respaldos
+/profiles.txt
+/data/settings.json
+/Backup/

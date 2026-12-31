@@ -1,0 +1,45 @@
+name: Build Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Instalar dependencias de sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxi-dev libgl1-mesa-dev libasound2-dev libudev-dev
+      - name: Compilar
+        run: cargo build --release --bin cg10i1
+      - name: Empaquetar
+        run: |
+          mkdir -p dist
+          cp target/release/cg10i1 dist/
+          cp target/release/resources.d dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cg10i1-linux
+          path: dist/
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compilar
+        run: cargo build --release --bin cg10i1
+      - name: Empaquetar
+        run: |
+          mkdir -p dist
+          cp target/release/cg10i1 dist/
+          cp target/release/resources.d dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cg10i1-macos
+          path: dist/

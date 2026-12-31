@@ -1,0 +1,64 @@
+[package]
+name = "cg10i1"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[lib]
+name = "cg10i1"
+path = "src/main.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+macroquad = { version = "0.4", features = ["audio"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+gilrs = "0.11"
+
+[build-dependencies]
+cc = "1"
+image = { version = "0.25", default-features = false, features = ["png", "ico"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+debug = true
+strip = "none"
+
+[package.metadata.android]
+package = "com.concho68.casualgames"
+assets = "Assets"
+build_targets = [
+    "aarch64-linux-android",
+    "armv7-linux-androideabi",
+    "i686-linux-android",
+    "x86_64-linux-android",
+]
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 34
+
+[package.metadata.android.application]
+label = "Casual Games 10 in 1"
+theme = "@android:style/Theme.NoTitleBar.Fullscreen"
+
+[[package.metadata.android.application.activity]]
+name = "android.app.NativeActivity"
+orientation = "landscape"
+exported = true
+config_changes = "orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation"
+intent_filter = [
+    { actions = ["android.intent.action.MAIN"], categories = ["android.intent.category.LAUNCHER"] },
+]
+
+[[package.metadata.android.application.activity.meta_data]]
+name = "android.app.lib_name"
+value = "cg10i1"
+
+[package.metadata.android.signing]
+keystore = "C:/Users/SA/.android/debug.keystore"
+store_password = "android"
+key_alias = "androiddebugkey"
+key_password = "android"
